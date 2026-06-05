@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: transparent; }
+.countdown-wrap { display: flex; gap: 12px; justify-content: center; padding: 1.5rem 0; flex-wrap: wrap; }
+.unit { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 64px; }
+.num { font-size: 36px; font-weight: 500; color: #ffffff; line-height: 1; font-variant-numeric: tabular-nums; }
+.lbl { font-size: 11px; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.08em; }
+.sep { font-size: 32px; font-weight: 300; color: rgba(255,255,255,0.4); align-self: flex-start; padding-top: 6px; }
+.expired { font-size: 16px; color: rgba(255,255,255,0.7); padding: 2rem 0; text-align: center; }
+</style>
+</head>
+<body>
+<div id="timer" class="countdown-wrap"></div>
+<script>
+const TARGET = new Date("2026-07-01T00:00:00");
+const el = document.getElementById("timer");
+function pad(n) { return String(n).padStart(2, "0"); }
+function tick() {
+  const diff = TARGET - Date.now();
+  if (diff <= 0) {
+    el.innerHTML = '<p class="expired">Registration is now closed</p>';
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  el.innerHTML = `
+    <div class="unit"><span class="num">${d}</span><span class="lbl">Days</span></div>
+    <span class="sep" aria-hidden="true">:</span>
+    <div class="unit"><span class="num">${h}</span><span class="lbl">Hours</span></div>
+    <span class="sep" aria-hidden="true">:</span>
+    <div class="unit"><span class="num">${pad(m)}</span><span class="lbl">Mins</span></div>
+    <span class="sep" aria-hidden="true">:</span>
+    <div class="unit"><span class="num">${pad(s)}</span><span class="lbl">Secs</span></div>
+  `;
+}
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
